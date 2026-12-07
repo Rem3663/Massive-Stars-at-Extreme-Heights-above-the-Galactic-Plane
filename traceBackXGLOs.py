@@ -2719,7 +2719,7 @@ def ageEstimation(XGLO_id):
 #%%
 
 
-MC_fileName = 'MC_TraceBackSamples_updated'
+MC_fileName = 'MC_TraceBackSamples'
 
 # create empty file / reset all values / empty out file
 #writeMCdetails(MC_fileName, '', [], 0.0, [], 0.0, [], [], [], [], [], True, False)
@@ -3445,7 +3445,10 @@ drawXGLO_Mosaic(XGLO_IDs_sorted, XGLO_SIMBAD, MC_fileName, XGLO_RV, XGLO_RV_e, X
 
 
 #%%
+#%%
+#%%
 
+# after drawing and getting indicidual tracebacks and the mosaic, now do analytical stuff
 # create histograms of ToFs and ejection velocities
 
 ToF_values = []
@@ -4017,11 +4020,11 @@ plt.plot(age_x-10, age_y_0, linestyle='dashed', c='k')
 intervalMyr = 10
 age_histo_bins = int((max(age_y_diff) - min(age_y_diff)) / intervalMyr)
 
-plt.hist(age_y_diff, bins=age_histo_bins, orientation='horizontal', histtype='step', color='r')
+plt.hist(age_y_diff, bins=age_histo_bins, orientation='horizontal', histtype='step', linewidth=1.25, color='k')
 age_histo = np.histogram(age_y_diff, bins=age_histo_bins)
 # and add 2 lines to make it extend to negative space
-plt.plot([-10,0],[age_histo[1][-1],age_histo[1][-1]], linewidth=1, color='r')
-plt.plot([-10,0],[age_histo[1][0],age_histo[1][0]], linewidth=1, color='r')
+plt.plot([-10,0],[age_histo[1][-1],age_histo[1][-1]], linewidth=1.25, color='k')
+plt.plot([-10,0],[age_histo[1][0],age_histo[1][0]], linewidth=1.25, color='k')
 
 # if iso age > ToF, this means the star is younger than that it has taken to reach its current location
 # which is physically impossible, so make red
@@ -4042,7 +4045,7 @@ plt.ylabel('age - ToF [Myr]')
 plt.xlabel('XGLO ID')
 #plt.colorbar(ticks=SpecIDs, label='Spectral Type')
 #plt.xlim(0,70)
-plt.xlim(0,len(ToF_values)+1)
+plt.xlim(-0.5,len(ToF_values)+1)
 plt.xticks([1,10,20,30,40,50,60,70,80,90],[1,10,20,30,40,50,60,70,80,90])
 #plt.yscale('symlog')
 plt.ylim(-65,230)
@@ -4114,11 +4117,11 @@ cbar = plt.colorbar(sc, ticks=np.linspace(0.5,len(SpecIDs)-1.5,len(SpecIDs)), pa
 cbar.ax.set_yticklabels(SpecIDs)
 plt.plot(age_x-10, age_y_0, linestyle='dashed', c='k')
 
-plt.hist(age_y_diff, bins=age_histo_bins, orientation='horizontal', histtype='step', color='r')
+plt.hist(age_y_diff, bins=age_histo_bins, orientation='horizontal', histtype='step', linewidth=1.25, color='k')
 age_histo = np.histogram(age_y_diff, bins=age_histo_bins)
 # and add 2 lines to make it extend to negative space
-plt.plot([-10,0],[age_histo[1][-1],age_histo[1][-1]], linewidth=1, color='r')
-plt.plot([-10,0],[age_histo[1][0],age_histo[1][0]], linewidth=1, color='r')
+plt.plot([-10,0],[age_histo[1][-1],age_histo[1][-1]], linewidth=1.25, color='k')
+plt.plot([-10,0],[age_histo[1][0],age_histo[1][0]], linewidth=1.25, color='k')
 
 # if iso age > ToF, this means the star is younger than that it has taken to reach its current location
 # which is physically impossible, so make red
@@ -4180,7 +4183,6 @@ if XGLO_fileName == 'XGLOs_details_uncorrected':
 else:
     plt.savefig(f'Figures/traceBackXGLOs/r_eject_spec_graph.pdf', dpi=200)
 plt.show()
-
 
 plt.errorbar(v_ejs, age_y_diff, xerr=[np.array(v_ejs_err)[:,0], np.array(v_ejs_err)[:,1]], yerr=[age_y_diff_err_min, age_y_diff_err_plus], c='k', fmt='o', markersize=0, capsize=0.25, capthick=0.25, elinewidth=0.25, zorder=3)
 sc = plt.scatter(v_ejs, age_y_diff, s=15, c=SpecValues, cmap=specCmap, edgecolor='k', linewidth=1, zorder=7)
@@ -5644,24 +5646,24 @@ for frameIter in np.linspace(0,460, framerate*rotationDuration):
         circ_x = np.sin(np.linspace(0, 2*np.pi,360)) * radii_C[i]
         circ_y = np.cos(np.linspace(0, 2*np.pi,360)) * radii_C[i]
         circ_z = np.zeros(len(circ_x))
-        ax.plot(circ_x, circ_y, circ_z, color='white', linewidth=1, linestyle='--')
+        ax.plot(circ_x, circ_y, circ_z, color='k', linewidth=1, linestyle='--')
     
     # go through all XGLOs
     for i in range(len(simTrajs)):
         # plot path
-        ax.plot(simTrajs[i][:,0]/(pc_to_m*1000), simTrajs[i][:,1]/(pc_to_m*1000), simTrajs[i][:,2]/(pc_to_m*1000), linewidth=2, color='yellow', label='Traced trajectory', alpha=0.33, zorder=6)
+        ax.plot(simTrajs[i][:,0]/(pc_to_m*1000), simTrajs[i][:,1]/(pc_to_m*1000), simTrajs[i][:,2]/(pc_to_m*1000), linewidth=1.5, color='navy', label='Traced trajectory', alpha=0.33, zorder=6)
         
         # plot current position color coded to something
-        ax.scatter3D(simTrajs[i][:,0][0]/(pc_to_m*1000), simTrajs[i][:,1][0]/(pc_to_m*1000), simTrajs[i][:,2][0]/(pc_to_m*1000), s=5, c='skyblue', edgecolor='k', linewidth=0.42, zorder=10)
+        ax.scatter3D(simTrajs[i][:,0][0]/(pc_to_m*1000), simTrajs[i][:,1][0]/(pc_to_m*1000), simTrajs[i][:,2][0]/(pc_to_m*1000), s=5, c='yellow', edgecolor='k', linewidth=0.42, zorder=10)
     
     # Sgr A*
-    ax.scatter3D(0,0,0, c='khaki', marker='*')
+    ax.scatter3D(0,0,0, c='k', marker='*')
     
     # time
     # only plot when rotation is (almost) complete
     # gives starting clock before time runs back without corotating
     if frameIter > 420:
-        ax.text(14,0,2, f't [Myr]: -{round(0.0, 3)}', color='white', fontsize=8, backgroundcolor='k', horizontalalignment='left')
+        ax.text(14,0,2, f't [Myr]: -{round(0.0, 3)}', color='k', fontsize=8, backgroundcolor='white', horizontalalignment='left')
     
     # use time to esitmate the change in spiral arms
     ToF_arm_x = []
@@ -5698,7 +5700,7 @@ for frameIter in np.linspace(0,460, framerate*rotationDuration):
     for i in range(len(ToF_arm_x)):
         # plot, and correctly transform from meters to kpc
         # and an opaque traced back arm configuration,
-        ax.plot(ToF_arm_x[i]/(pc_to_m*1000), ToF_arm_y[i]/(pc_to_m*1000), np.zeros(len(ToF_arm_x[i])), c='lightcoral', linewidth=0.8, zorder=2)
+        ax.plot(ToF_arm_x[i]/(pc_to_m*1000), ToF_arm_y[i]/(pc_to_m*1000), np.zeros(len(ToF_arm_x[i])), c='purple', linewidth=0.8, zorder=2)
     
     # also do the arm thing for a point to show the position of the sun
     sol_pos = []
@@ -5717,22 +5719,21 @@ for frameIter in np.linspace(0,460, framerate*rotationDuration):
     sol_vel.append(np.array([sol_v_x, sol_v_y, sol_v_z]))
     
     # make sol symbol
-    ax.scatter3D(sol_pos[0][0]/(pc_to_m*1000), sol_pos[0][1]/(pc_to_m*1000), sol_pos[0][2]/(pc_to_m*1000), s=20, c='yellow', marker='$\u2609$', linewidths=0.5, edgecolor='yellow', zorder=5)
+    ax.scatter3D(sol_pos[0][0]/(pc_to_m*1000), sol_pos[0][1]/(pc_to_m*1000), sol_pos[0][2]/(pc_to_m*1000), s=20, c='k', marker='$\u2609$', linewidths=0.5, edgecolor='k', zorder=5)
     
     # ticks
     #plt.xticks(np.linspace(-50,50,21).astype(int), np.linspace(-50,50,21).astype(int))
     #plt.yticks(np.linspace(-50,50,21).astype(int), np.linspace(-50,50,21).astype(int))
     
-    ax.set_xlabel(r'X$_{GP}$ [kpc]')
-    ax.set_ylabel(r'Y$_{GP}$ [kpc]')
-    ax.set_zlabel(r'Z$_{GP}$ [kpc]')
-    ax.set_title('XGLOs in Time', color='white')
+    ax.set_title('XGLOs in Time', color='k')
     ax.axes.set_xlim3d(-15, 15)
     ax.axes.set_ylim3d(-15, 15)
     ax.axes.set_zlim3d(-2, 2)
-    # make background black
-    fig.set_facecolor('black')
-    ax.set_facecolor('black')
+    # make background black/white
+    fig.set_facecolor('white')
+    ax.set_facecolor('white')
+    ax.tick_params(axis="both", colors="white")
+    ax.axis('off')
     ax.grid(False)
     ax.xaxis.set_pane_color((0.0, 0.0, 0.0, 0.0))
     ax.yaxis.set_pane_color((0.0, 0.0, 0.0, 0.0))
@@ -5775,12 +5776,12 @@ while time > 0:
         circ_x = np.sin(np.linspace(0, 2*np.pi,360)) * radii_C[i]
         circ_y = np.cos(np.linspace(0, 2*np.pi,360)) * radii_C[i]
         circ_z = np.zeros(len(circ_x))
-        ax.plot(circ_x, circ_y, circ_z, color='white', linewidth=1, linestyle='--')
+        ax.plot(circ_x, circ_y, circ_z, color='k', linewidth=1, linestyle='--')
         
     # go through all XGLOs
     for i in range(len(simTrajs)):
         # plot path
-        ax.plot(simTrajs[i][:,0]/(pc_to_m*1000), simTrajs[i][:,1]/(pc_to_m*1000), simTrajs[i][:,2]/(pc_to_m*1000), linewidth=2, color='yellow', label='Traced trajectory', alpha=0.33, zorder=6)
+        ax.plot(simTrajs[i][:,0]/(pc_to_m*1000), simTrajs[i][:,1]/(pc_to_m*1000), simTrajs[i][:,2]/(pc_to_m*1000), linewidth=1.5, color='navy', label='Traced trajectory', alpha=0.33, zorder=6)
 
         # plot current position color coded to something
         # and if theres only 1 element/position left in the array,
@@ -5791,27 +5792,27 @@ while time > 0:
         # but also one that grows in positive time at ejection point and fades (alpha)
         
         if len(simTrajs[i][:,0]) == 1:
-            ax.scatter3D(simTrajs[i][:,0][0]/(pc_to_m*1000), simTrajs[i][:,1][0]/(pc_to_m*1000), simTrajs[i][:,2][0]/(pc_to_m*1000), s=10, c='white', edgecolor='white', linewidth=0.42, zorder=10)
+            ax.scatter3D(simTrajs[i][:,0][0]/(pc_to_m*1000), simTrajs[i][:,1][0]/(pc_to_m*1000), simTrajs[i][:,2][0]/(pc_to_m*1000), s=10, c='k', edgecolor='k', linewidth=0.42, zorder=10)
         # do ejection fade out things
         # this fadeout should last 0.5 seconds
         if len(simTrajs[i][:,0]) < int(framerate/2) and len(simTrajs[i][:,0]) > 1:
             # actual position
-            ax.scatter3D(simTrajs[i][:,0][0]/(pc_to_m*1000), simTrajs[i][:,1][0]/(pc_to_m*1000), simTrajs[i][:,2][0]/(pc_to_m*1000), s=5, c='skyblue', edgecolor='k', linewidth=0.42, zorder=10)
+            ax.scatter3D(simTrajs[i][:,0][0]/(pc_to_m*1000), simTrajs[i][:,1][0]/(pc_to_m*1000), simTrajs[i][:,2][0]/(pc_to_m*1000), s=5, c='yellow', edgecolor='k', linewidth=0.42, zorder=10)
             # ejection fadeout
-            ax.scatter3D(simTrajs[i][:,0][-1]/(pc_to_m*1000), simTrajs[i][:,1][-1]/(pc_to_m*1000), simTrajs[i][:,2][-1]/(pc_to_m*1000), s=10*len(simTrajs[i][:,0]), c='white', edgecolor='none', zorder=8, alpha=1-(len(simTrajs[i][:,0])/int(framerate/2)))
+            ax.scatter3D(simTrajs[i][:,0][-1]/(pc_to_m*1000), simTrajs[i][:,1][-1]/(pc_to_m*1000), simTrajs[i][:,2][-1]/(pc_to_m*1000), s=10*len(simTrajs[i][:,0]), c='k', edgecolor='none', zorder=8, alpha=1-(len(simTrajs[i][:,0])/int(framerate/2)))
         # otherwise, just do normal things
         else:
-            ax.scatter3D(simTrajs[i][:,0][0]/(pc_to_m*1000), simTrajs[i][:,1][0]/(pc_to_m*1000), simTrajs[i][:,2][0]/(pc_to_m*1000), s=5, c='skyblue', edgecolor='k', linewidth=0.42, zorder=10)
+            ax.scatter3D(simTrajs[i][:,0][0]/(pc_to_m*1000), simTrajs[i][:,1][0]/(pc_to_m*1000), simTrajs[i][:,2][0]/(pc_to_m*1000), s=5, c='yellow', edgecolor='k', linewidth=0.42, zorder=10)
 
 
     # Sgr A*
-    ax.scatter3D(0,0,0, c='khaki', marker='*')
+    ax.scatter3D(0,0,0, c='k', marker='*')
     
     # calculate how far back in time everything is now in sec for arm reversal
     timeInReverse = (maxAge - time)*(86700 * 365 * 1000000)
     
     # time
-    ax.text(14,0,2, f't [Myr]: -{round(maxAge - time, 3)}', color='white', fontsize=8, backgroundcolor='k', horizontalalignment='left')
+    ax.text(14,0,2, f't [Myr]: -{round(maxAge - time, 3)}', color='k', fontsize=8, backgroundcolor='white', horizontalalignment='left')
 
     
     # use time to esitmate the change in spiral arms
@@ -5844,13 +5845,13 @@ while time > 0:
     for i in range(len(ToF_arm_x)):
         # plot, and correctly transform from meters to kpc
         # and an opaque traced back arm configuration,
-        ax.plot(ToF_arm_x[i]/(pc_to_m*1000), ToF_arm_y[i]/(pc_to_m*1000), np.zeros(len(ToF_arm_y[i])), c='lightcoral', linewidth=0.8, zorder=2)
+        ax.plot(ToF_arm_x[i]/(pc_to_m*1000), ToF_arm_y[i]/(pc_to_m*1000), np.zeros(len(ToF_arm_y[i])), c='purple', linewidth=0.8, zorder=2)
         
     # now do time stuff for the sun
     #print(sol_pos)
     sol_pos[0], sol_vel[0] = ReverseTime(sol_pos[0], sol_vel[0], timeStep)
     sol_vel[0] = sol_vel[0] * -1
-    ax.scatter3D(sol_pos[0][0]/(pc_to_m*1000), sol_pos[0][1]/(pc_to_m*1000), sol_pos[0][2]/(pc_to_m*1000), s=20, c='yellow', marker='$\u2609$', linewidths=0.5, edgecolor='yellow', zorder=5)
+    ax.scatter3D(sol_pos[0][0]/(pc_to_m*1000), sol_pos[0][1]/(pc_to_m*1000), sol_pos[0][2]/(pc_to_m*1000), s=20, c='k', marker='$\u2609$', linewidths=0.5, edgecolor='k', zorder=5)
 
     # ticks
     #plt.xticks(np.linspace(-50,50,21).astype(int), np.linspace(-50,50,21).astype(int))
@@ -5859,13 +5860,15 @@ while time > 0:
     ax.set_xlabel(r'X$_{GP}$ [kpc]')
     ax.set_ylabel(r'Y$_{GP}$ [kpc]')
     ax.set_zlabel(r'Z$_{GP}$ [kpc]')
-    ax.set_title('XGLOs in Time', color='white')
+    ax.set_title('XGLOs in Time', color='k')
     ax.axes.set_xlim3d(-15, 15)
     ax.axes.set_ylim3d(-15, 15)
     ax.axes.set_zlim3d(-2, 2)
     # make entire thing black (optional but recommended)
-    fig.set_facecolor('black')
-    ax.set_facecolor('black')
+    fig.set_facecolor('white')
+    ax.set_facecolor('white')
+    ax.tick_params(axis="both", colors="white")
+    ax.axis('off')
     ax.grid(False)
     ax.xaxis.set_pane_color((0.0, 0.0, 0.0, 0.0))
     ax.yaxis.set_pane_color((0.0, 0.0, 0.0, 0.0))

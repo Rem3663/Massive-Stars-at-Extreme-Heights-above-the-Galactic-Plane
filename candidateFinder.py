@@ -962,6 +962,7 @@ plt.show()
 
 #%%
 
+
 fig, ax = plt.subplots(figsize=(5,5))
 #plt.title('ALS III spatial distribution')
 # make 2d plots of the distribution
@@ -976,8 +977,14 @@ spirals.readout(plotattrs,model=use_model,arm=use_arm)
 
 ax.scatter(20, 20, c='royalblue', edgecolor='firebrick', s=10,linewidth=1, label='ALS III stars')
 ax.scatter(20, 20, c='b', edgecolor='r', label='XGLOs')
-ax.scatter(x_map/1000, y_map/1000, c=PlaneElevation_nonABS, cmap='coolwarm', vmin=-topXelevation/4, vmax=topXelevation/4, s=2, edgecolor='none', zorder=5)
-ax.scatter(x_map[gaiaText]/1000, y_map[gaiaText]/1000, c=PlaneElevation_nonABS[gaiaText], cmap='bwr', vmin=-2000, vmax=2000, edgecolor='k', linewidth=0.8, s=15, zorder=10)
+
+#ax.scatter(x_map/1000, y_map/1000, c=PlaneElevation_nonABS, marker=markerStyles, cmap='coolwarm', vmin=-topXelevation/4, vmax=topXelevation/4, s=2, edgecolor='none', zorder=5)
+#ax.scatter(x_map[gaiaText]/1000, y_map[gaiaText]/1000, c=PlaneElevation_nonABS[gaiaText], marker=markerStyles[gaiaText], cmap='bwr', vmin=-2000, vmax=2000, edgecolor='k', linewidth=0.8, s=15, zorder=10)
+# made two per original, to do different marker types for visibility, circles above the plane and squares below
+ax.scatter(x_map[np.where(PlaneElevation_nonABS <= 0.0)[0]]/1000, y_map[np.where(PlaneElevation_nonABS <= 0.0)[0]]/1000, c=PlaneElevation_nonABS[np.where(PlaneElevation_nonABS <= 0.0)[0]], marker='s', cmap='coolwarm', vmin=-topXelevation/4, vmax=topXelevation/4, s=2, edgecolor='none', zorder=5)
+ax.scatter(x_map[np.where(PlaneElevation_nonABS > 0.0)[0]]/1000, y_map[np.where(PlaneElevation_nonABS > 0.0)[0]]/1000, c=PlaneElevation_nonABS[np.where(PlaneElevation_nonABS > 0.0)[0]], marker='o', cmap='coolwarm', vmin=-topXelevation/4, vmax=topXelevation/4, s=2, edgecolor='none', zorder=5)
+ax.scatter(x_map[gaiaText][np.where(PlaneElevation_nonABS[gaiaText] <= 0.0)[0]]/1000, y_map[gaiaText][np.where(PlaneElevation_nonABS[gaiaText] <= 0.0)[0]]/1000, c=PlaneElevation_nonABS[gaiaText][np.where(PlaneElevation_nonABS[gaiaText] <= 0.0)[0]], marker='s', cmap='bwr', vmin=-2000, vmax=2000, edgecolor='k', linewidth=0.8, s=15, zorder=10)
+ax.scatter(x_map[gaiaText][np.where(PlaneElevation_nonABS[gaiaText] > 0.0)[0]]/1000, y_map[gaiaText][np.where(PlaneElevation_nonABS[gaiaText] > 0.0)[0]]/1000, c=PlaneElevation_nonABS[gaiaText][np.where(PlaneElevation_nonABS[gaiaText] > 0.0)[0]], marker='o', cmap='bwr', vmin=-2000, vmax=2000, edgecolor='k', linewidth=0.8, s=15, zorder=10)
 # now add spatial errors in x and y, retrieved from parallax error
 x_XGLO = x_map[gaiaText]
 y_XGLO = y_map[gaiaText]
@@ -1333,8 +1340,14 @@ plt.show()
 fig, ax = plt.subplots(subplot_kw=dict(projection="polar"), figsize=(5,5))
 pc = ax.pcolormesh(A, R, densityRatio, cmap='bwr', vmin=-0.5, vmax=0.5)
 #fig.suptitle('Density ratio')
-ax.scatter(galCenter_angle, sliceR, s=0.1, c='k', edgecolor='none')
-ax.scatter(galCenter_angle[gaiaText], sliceR[gaiaText], c=PlaneElevation_nonABS[gaiaText], cmap='bwr', vmin=-topXelevation, vmax=topXelevation, edgecolor='k', linewidth=0.5, s=3)
+#ax.scatter(galCenter_angle, sliceR, s=0.1, c='k', edgecolor='none')
+#ax.scatter(galCenter_angle[gaiaText], sliceR[gaiaText], c=PlaneElevation_nonABS[gaiaText], cmap='bwr', vmin=-topXelevation, vmax=topXelevation, edgecolor='k', linewidth=0.5, s=3)
+
+ax.scatter(galCenter_angle[np.where(PlaneElevation_nonABS <= 0.0)[0]], sliceR[np.where(PlaneElevation_nonABS <= 0.0)[0]], s=0.1, marker='s', c='k', edgecolor='none')
+ax.scatter(galCenter_angle[np.where(PlaneElevation_nonABS > 0.0)[0]], sliceR[np.where(PlaneElevation_nonABS > 0.0)[0]], s=0.1, marker='o', c='k', edgecolor='none')
+ax.scatter(galCenter_angle[gaiaText][np.where(PlaneElevation_nonABS[gaiaText] <= 0.0)[0]], sliceR[gaiaText][np.where(PlaneElevation_nonABS[gaiaText] <= 0.0)[0]], c=PlaneElevation_nonABS[gaiaText][np.where(PlaneElevation_nonABS[gaiaText] <= 0.0)[0]], marker='s', cmap='bwr', vmin=-topXelevation, vmax=topXelevation, edgecolor='k', linewidth=0.5, s=3)
+ax.scatter(galCenter_angle[gaiaText][np.where(PlaneElevation_nonABS[gaiaText] > 0.0)[0]], sliceR[gaiaText][np.where(PlaneElevation_nonABS[gaiaText] > 0.0)[0]], c=PlaneElevation_nonABS[gaiaText][np.where(PlaneElevation_nonABS[gaiaText] > 0.0)[0]], marker='o', cmap='bwr', vmin=-topXelevation, vmax=topXelevation, edgecolor='k', linewidth=0.5, s=3)
+
 ax.grid(linewidth=0.25)
 ax.set_thetamin(90)
 ax.set_thetamax(270)
@@ -1347,6 +1360,9 @@ plt.show()
 
 # combine these polar plots with spiral arm models and star position scatterplots
 # plug in these into what I have is impossible, so include everything into the polar plots
+
+
+
 
 
 #%%
