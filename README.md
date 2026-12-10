@@ -29,16 +29,16 @@
 ##
 ## Used packages
  Used python packages include:
- - [numpy](https://numpy.org/) [(Harris, C. R., et al. 2020, Nature, 585, 357)](https://doi.org/10.1038/s41586-020-2649-2)
- - [matplotlib](https://matplotlib.org/) [(Hunter, J. D. 2007, MCSE, 9, 90)](https://doi.org/10.1109/MCSE.2007.55)
- - [astropy](https://www.astropy.org/) [(The Astropy Collaboration et al. 2022, ApJ, 935, 167)](https://doi.org/10.3847/1538-4357/ac7c74)
- - [astroquery](https://docs.astropy.org/projects/astroquery/en/latest/) [(Ginsburg, A., et al. 2019, AJ, 157, 98)](https://doi.org/10.3847/1538-3881/aafc33)
- - [scipy](https://scipy.org/) [(Virtanen, P., et al. 2020, Nat Methods, 17, 261)](https://doi.org/10.1038/s41592-019-0686-2)
- - [SpiralMap](https://pypi.org/project/SpiralMap/) [(Prusty, A. K. & Khanna, S. 2026, arXiv e-print, 2506.11383 [astro-ph.IM])](https://doi.org/10.48550/arXiv.2506.11383)
+ - [numpy](https://numpy.org/) (Harris, C. R., et al. 2020, [Nature, 585, 357])(https://doi.org/10.1038/s41586-020-2649-2)
+ - [matplotlib](https://matplotlib.org/) [(Hunter, J. D. 2007, [MCSE, 9, 90])(https://doi.org/10.1109/MCSE.2007.55)
+ - [astropy](https://www.astropy.org/) (The Astropy Collaboration et al. 2022, [ApJ, 935, 167])(https://doi.org/10.3847/1538-4357/ac7c74)
+ - [astroquery](https://docs.astropy.org/projects/astroquery/en/latest/) (Ginsburg, A., et al. 2019, [AJ, 157, 98])(https://doi.org/10.3847/1538-3881/aafc33)
+ - [scipy](https://scipy.org/) (Virtanen, P., et al. 2020, [Nat Methods, 17, 261])(https://doi.org/10.1038/s41592-019-0686-2)
+ - [SpiralMap](https://pypi.org/project/SpiralMap/) (Prusty, A. K. & Khanna, S. 2026, [arXiv e-print, 2506.11383 [astro-ph.IM]])(https://doi.org/10.48550/arXiv.2506.11383)
  - dustmaps;
- * [old (2D)](https://pypi.org/project/sfdmap2/}) [(Schlegel, D. J., et al. 1998, ApJ, 500, 525)](https://doi.org/10.1086/305772)
- * and [new (3D)](https://pypi.org/project/mwdust/1.1/) [(Bovy, J., et al. 2016, ApJ, 818, 130](https://doi.org/10.3847/0004-637X/818/2/130)
- - [galpy](https://www.galpy.org/) [(Bovy, J. 2015, ApJS, 216, 29)](https://doi.org/10.1088/0067-0049/216/2/29)
+ * [old (2D)](https://pypi.org/project/sfdmap2/}) (Schlegel, D. J., et al. 1998, [ApJ, 500, 525])(https://doi.org/10.1086/305772)
+ * and [new (3D)](https://pypi.org/project/mwdust/1.1/) (Bovy, J., et al. 2016, [ApJ, 818, 130])(https://doi.org/10.3847/0004-637X/818/2/130)
+ - [galpy](https://www.galpy.org/) (Bovy, J. 2015, [ApJS, 216, 29])(https://doi.org/10.1088/0067-0049/216/2/29)
  
  
  
